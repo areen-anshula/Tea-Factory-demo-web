@@ -1,0 +1,94 @@
+/* Custom Navbar Styles */
+.navbar {
+    background-color: rgb(21, 51, 55);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #ffffff !important;
+    transition: color 0.3s ease;
+    letter-spacing: 1px;
+    padding: 10px !important;
+    margin-right: 10px !important;
+}
+
+#shop-now {
+    background-color: #bd9328;
+    color: #ffffff !important;
+    border-radius: 20px;
+    margin: 0 0 !important;
+    padding: 5px 15px !important;
+}
+
+.nav-link:hover {
+    color: #bd9328 !important;
+    /* Bootstrap success color as an accent */
+}
+
+/* Hero Section */
+.hero-banner {
+    height: 100vh;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin-top: 0;
+}
+
+/* Nav scrolling states */
+.transparent-nav {
+    background-color: transparent !important;
+    box-shadow: none !important;
+    transition: background-color 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+.solid-nav {
+    background-color: rgb(21, 51, 55) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+    transition: background-color 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
+
+.display-3 {
+    font-family: "Playfair Display", serif;
+}
+
+.btn-4 {
+    background-color: #e5ad8a !important;
+}
+
+/* Hover underline animation for desktop */
+@media (min-width: 992px) {
+    .nav-link:not(#shop-now) {
+        position: relative;
+    }
+
+    .nav-link:not(#shop-now)::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 5px;
+        left: 50%;
+        background-color: #bd9328;
+        transition: width 0.3s ease-in-out;
+        transform: translateX(-50%);
+    }
+
+    .nav-link:not(#shop-now):hover::after {
+        width: 100%;
+    }
+}
+
+/* Solid background for mobile regardless of scroll */
+@media (max-width: 991.98px) {
+    .transparent-nav {
+        background-color: rgb(21, 51, 55) !important;
+    }
+}
