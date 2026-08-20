@@ -5,7 +5,7 @@
     else %}style="background-image: url('{{ MEDIA_URL }}hero-banner.jpg');" {% endif %}>
     <div class="h-100 w-100 d-flex flex-column justify-content-center align-items-center text-center px-3"
         style="background-color: rgba(0,0,0,0.4);">
-        <h1 class="display-3 fw-bold text-white mb-3" style="letter-spacing: 2px;">
+        <h1 class="display-2 fw-bold text-white mb-3" style="letter-spacing: 2px;">
             {% if Banner and Banner.title %}
             {{ Banner.title|linebreaksbr }}
             {% else %}
@@ -49,11 +49,13 @@
                 lifelong devotion to tea.
                 {% endif %}
             </p>
-            <a href="{% if Reception and Reception.link %}{{ Reception.link }}{% else %}#{% endif %}"
-                class="btn btn-4 btn-outline-light btn-lg rounded-pill px-5 py-2 mt-2"
-                style="border-width: 2px; font-weight: 500;">
-                Discover our journey <i class="fa-solid fa-arrow-right ms-2"></i>
-            </a>
+            <div class="text-center text-lg-start">
+                <a href="{% if Reception and Reception.link %}{{ Reception.link }}{% else %}#{% endif %}"
+                    class="btn btn-4 btn-outline-light btn-lg rounded-pill px-5 py-2 mt-2"
+                    style="border-width: 2px; font-weight: 500;">
+                    Discover our journey <i class="fa-solid fa-arrow-right ms-2"></i>
+                </a>
+            </div>
         </div>
 
         <!-- Right Column: Video Embed -->

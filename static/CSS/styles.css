@@ -60,7 +60,16 @@
 }
 
 .btn-4 {
-    background-color: #e5ad8a !important;
+    background-color: #bd9328 !important;
+}
+
+.btn-4:hover {
+    background-color: rgb(203, 171, 91) !important;
+    color: #ffffff !important;
+}
+
+.display-2 {
+    font-family: "Playfair Display", serif;
 }
 
 /* Hover underline animation for desktop */
@@ -91,4 +100,23 @@
     .transparent-nav {
         background-color: rgb(21, 51, 55) !important;
     }
+}
+
+
+/* Footer Styles */
+.custom-footer {
+    background-color: rgb(21, 51, 55);
+    font-size: 0.9rem;
+}
+
+.custom-footer h5 {
+    font-size: 1.1rem;
+}
+
+.custom-footer a.text-white {
+    transition: color 0.3s ease;
+}
+
+.custom-footer a.text-white:hover {
+    color: #bd9328 !important;
 }
