@@ -1,13 +1,26 @@
 {% extends "base.html" %}
 
 {% block hero %}
-<section class="hero-banner" style="background-image: url('{{ MEDIA_URL }}hero-banner.jpg');">
+<section class="hero-banner" {% if Banner and Banner.image %}style="background-image: url('{{ Banner.image.url }}');" {%
+    else %}style="background-image: url('{{ MEDIA_URL }}hero-banner.jpg');" {% endif %}>
     <div class="h-100 w-100 d-flex flex-column justify-content-center align-items-center text-center px-3"
         style="background-color: rgba(0,0,0,0.4);">
-        <h1 class="display-3 fw-bold text-white mb-3" style="letter-spacing: 2px;">Make the World a<br>Better Tea.</h1>
-        <p class="fs-4 text-white mb-4" style="font-weight: 300; letter-spacing: 1px;">A story of Taste, Goodness and
-            Purpose</p>
-        <a href="#" class="btn btn-outline-light btn-lg rounded-pill px-5 py-2 mt-2"
+        <h1 class="display-3 fw-bold text-white mb-3" style="letter-spacing: 2px;">
+            {% if Banner and Banner.title %}
+            {{ Banner.title|linebreaksbr }}
+            {% else %}
+            Make the World a<br>Better Tea.
+            {% endif %}
+        </h1>
+        <p class="fs-4 text-white mb-4" style="font-weight: 300; letter-spacing: 1px;">
+            {% if Banner and Banner.title %}
+            {{ Banner.description|safe }}
+            {% else %}
+            A story of Taste, Goodness and Purpose
+            {% endif %}
+        </p>
+        <a href="{% if Banner and Banner.link %}{{ Banner.link }}{% else %}#{% endif %}"
+            class="btn btn-outline-light btn-lg rounded-pill px-5 py-2 mt-2"
             style="border-width: 2px; font-weight: 500;">
             Discover our journey <i class="fa-solid fa-arrow-right ms-2"></i>
         </a>
@@ -16,20 +29,28 @@
 {% endblock %}
 
 {% block content %}
-<section class="py-5 my-5">
+<section class="py-5 my-5 Reception">
     <div class="row align-items-center">
         <!-- Left Column: Story Text -->
         <div class="col-lg-6 col-12 mb-5 mb-lg-0 pe-lg-5 order-1">
-            <h6 class="text-uppercase fw-bold mb-3" style="color: #bd9328; letter-spacing: 2px;">40 YEARS OF DILMAH</h6>
+            <h6 class="text-uppercase fw-bold mb-3" style="color: #bd9328; letter-spacing: 2px;">
+                {% if Reception and Reception.title %}{{ Reception.title|safe }}{% else %}40 YEARS OF OUR TEA{% endif %}
+            </h6>
             <h2 class="fw-bold mb-4"
                 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; line-height: 1.3;">
-                "An enduring stand of quality, integrity &amp; kindness"
+                {% if Reception and Reception.theme %}{{ Reception.theme|safe }}{% else %}"An enduring stand of quality,
+                integrity &amp; kindness"{% endif %}
             </h2>
             <p class="fs-5 text-muted" style="line-height: 1.8;">
+                {% if Reception and Reception.description %}
+                {{ Reception.description|safe }}
+                {% else %}
                 40 years on, we honour our Founder's legacy with an unwavering commitment to the values that defined his
                 lifelong devotion to tea.
+                {% endif %}
             </p>
-            <a href="#" class="btn btn-4 btn-outline-light btn-lg rounded-pill px-5 py-2 mt-2"
+            <a href="{% if Reception and Reception.link %}{{ Reception.link }}{% else %}#{% endif %}"
+                class="btn btn-4 btn-outline-light btn-lg rounded-pill px-5 py-2 mt-2"
                 style="border-width: 2px; font-weight: 500;">
                 Discover our journey <i class="fa-solid fa-arrow-right ms-2"></i>
             </a>
@@ -39,8 +60,9 @@
         <div class="col-lg-6 col-12 order-2">
             <div class="ratio ratio-16x9 shadow-lg rounded overflow-hidden" style="border: 1px solid rgba(0,0,0,0.05);">
                 <!-- Placeholder YouTube video, safe to swap later -->
-                <iframe src="https://www.youtube.com/embed/Y-sQ8Kly484?si=r7kK0E7xM7N5K6qI" title="YouTube video player"
-                    frameborder="0"
+                <iframe
+                    src="{% if Youtube and Youtube.link %}{{ Youtube.link }}{% else %}https://www.youtube.com/embed/Y-sQ8Kly484?si=r7kK0E7xM7N5K6qI{% endif %}"
+                    title="YouTube video player" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
