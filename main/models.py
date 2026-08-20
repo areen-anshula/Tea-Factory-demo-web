@@ -87,4 +87,20 @@ class FooterLink(models.Model):
     def __str__(self):
         return f"{self.name} ({self.category.name})"
 
-        
+class ExpirienceSection(models.Model):
+    title = models.TextField()
+    description = models.TextField()
+
+    def __str__(self) : 
+        return self.title   
+
+class ExpirienceSectionSub(models.Model):
+    theme = models.TextField()
+    title = models.TextField()
+    description = models.TextField()
+    image = models.ImageField(upload_to='expirience_images/')
+    link_text = models.CharField(max_length=200)
+    link = models.URLField(max_length=200)
+
+    def __str__(self) : 
+        return self.title             
