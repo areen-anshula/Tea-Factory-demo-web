@@ -104,3 +104,21 @@ class ExpirienceSectionSub(models.Model):
 
     def __str__(self) : 
         return self.title             
+
+
+class Range_Text(models.Model):
+    theme = models.TextField()
+    title = models.TextField()
+    description = models.TextField()
+
+    def __str__(self) : 
+        return self.title    
+
+class Range_Cards(models.Model):
+    title = models.TextField()
+    image = models.ImageField(upload_to='range_images/')
+    link_text = models.CharField(max_length=200)
+    link = models.URLField(max_length=200)
+
+    def __str__(self) : 
+        return self.title             

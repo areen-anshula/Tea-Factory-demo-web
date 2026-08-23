@@ -120,3 +120,41 @@
 .custom-footer a.text-white:hover {
     color: #bd9328 !important;
 }
+
+.expirience-link:hover {
+    color: #bd9328 !important;
+}
+
+/* Range Card Scroll Animation */
+.range-card-animate {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.range-card-animate.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Range Card Hover Animation */
+.hover-animate {
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+}
+
+.hover-animate:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+.hover-animate-img {
+    transition: transform 0.6s ease-out;
+}
+
+.hover-animate:hover .hover-animate-img {
+    transform: scale(1.08);
+}
+
+.track-description {
+    color: rgba(45, 43, 43, 0.653) !important;
+}
