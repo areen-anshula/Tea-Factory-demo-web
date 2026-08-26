@@ -17,6 +17,13 @@
     letter-spacing: 1px;
     padding: 10px !important;
     margin-right: 10px !important;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 992px) {
+    .nav-link {
+        font-size: 0.85rem;
+    }
 }
 
 #shop-now {
@@ -60,7 +67,16 @@
 }
 
 .btn-4 {
-    background-color: #e5ad8a !important;
+    background-color: #bd9328 !important;
+}
+
+.btn-4:hover {
+    background-color: rgb(203, 171, 91) !important;
+    color: #ffffff !important;
+}
+
+.display-2 {
+    font-family: "Playfair Display", serif;
 }
 
 /* Hover underline animation for desktop */
@@ -90,5 +106,165 @@
 @media (max-width: 991.98px) {
     .transparent-nav {
         background-color: rgb(21, 51, 55) !important;
+    }
+}
+
+
+/* Footer Styles */
+.custom-footer {
+    background-color: rgb(21, 51, 55);
+    font-size: 0.9rem;
+}
+
+.custom-footer h5 {
+    font-size: 1.1rem;
+}
+
+.custom-footer a.text-white {
+    transition: color 0.3s ease;
+}
+
+.custom-footer a.text-white:hover {
+    color: #bd9328 !important;
+}
+
+.expirience-link:hover {
+    color: #bd9328 !important;
+}
+
+/* Range Card Scroll Animation */
+.range-card-animate {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.range-card-animate.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Range Card Hover Animation */
+.hover-animate {
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+}
+
+.hover-animate:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+.hover-animate-img {
+    transition: transform 0.6s ease-out;
+}
+
+.hover-animate:hover .hover-animate-img {
+    transform: scale(1.08);
+}
+
+.track-description {
+    color: rgba(45, 43, 43, 0.653) !important;
+}
+
+/* Reception Container Animations */
+.reception-animate-left {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reception-animate-left.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reception-animate-right {
+    opacity: 0;
+    transform: translateX(100px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reception-animate-right.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Mobile & Tablet Card Height Adjustments */
+@media (max-width: 991.98px) {
+    .ranges .card {
+        min-height: 210px !important;
+    }
+
+    .expirience .card {
+        min-height: 240px !important;
+    }
+}
+
+/* Arrow Hover Animation */
+.btn i.fa-arrow-right,
+.expirience-link i.fa-arrow-right {
+    transition: transform 0.3s ease;
+}
+
+.btn:hover i.fa-arrow-right,
+.expirience-link:hover i.fa-arrow-right {
+    transform: translateX(5px);
+}
+
+/* Scroll Indicator Arrows */
+.scroll-indicator .fa-chevron-down {
+    animation: arrowFade 1.5s infinite;
+}
+
+.scroll-indicator .arrow-1 {
+    animation-delay: 0s;
+}
+
+.scroll-indicator .arrow-2 {
+    animation-delay: 0.2s;
+}
+
+.scroll-indicator .arrow-3 {
+    animation-delay: 0.4s;
+}
+
+@keyframes arrowFade {
+    0% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.2;
+    }
+}
+
+.scroll-indicator.hidden {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+/* Kindness Section Mobile Swiping */
+@media (max-width: 991.98px) {
+    .kindness-cards-container {
+        overflow-x: auto;
+        flex-wrap: nowrap !important;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 20px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .kindness-cards-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .kindness-card-item {
+        scroll-snap-align: start;
+        flex: 0 0 auto;
     }
 }
