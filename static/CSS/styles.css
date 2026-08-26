@@ -17,6 +17,13 @@
     letter-spacing: 1px;
     padding: 10px !important;
     margin-right: 10px !important;
+    font-size: 0.95rem;
+}
+
+@media (min-width: 992px) {
+    .nav-link {
+        font-size: 0.85rem;
+    }
 }
 
 #shop-now {
@@ -157,4 +164,107 @@
 
 .track-description {
     color: rgba(45, 43, 43, 0.653) !important;
+}
+
+/* Reception Container Animations */
+.reception-animate-left {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reception-animate-left.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reception-animate-right {
+    opacity: 0;
+    transform: translateX(100px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reception-animate-right.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Mobile & Tablet Card Height Adjustments */
+@media (max-width: 991.98px) {
+    .ranges .card {
+        min-height: 210px !important;
+    }
+
+    .expirience .card {
+        min-height: 240px !important;
+    }
+}
+
+/* Arrow Hover Animation */
+.btn i.fa-arrow-right,
+.expirience-link i.fa-arrow-right {
+    transition: transform 0.3s ease;
+}
+
+.btn:hover i.fa-arrow-right,
+.expirience-link:hover i.fa-arrow-right {
+    transform: translateX(5px);
+}
+
+/* Scroll Indicator Arrows */
+.scroll-indicator .fa-chevron-down {
+    animation: arrowFade 1.5s infinite;
+}
+
+.scroll-indicator .arrow-1 {
+    animation-delay: 0s;
+}
+
+.scroll-indicator .arrow-2 {
+    animation-delay: 0.2s;
+}
+
+.scroll-indicator .arrow-3 {
+    animation-delay: 0.4s;
+}
+
+@keyframes arrowFade {
+    0% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.2;
+    }
+}
+
+.scroll-indicator.hidden {
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+/* Kindness Section Mobile Swiping */
+@media (max-width: 991.98px) {
+    .kindness-cards-container {
+        overflow-x: auto;
+        flex-wrap: nowrap !important;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 20px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .kindness-cards-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .kindness-card-item {
+        scroll-snap-align: start;
+        flex: 0 0 auto;
+    }
 }

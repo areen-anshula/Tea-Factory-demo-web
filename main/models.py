@@ -122,3 +122,22 @@ class Range_Cards(models.Model):
 
     def __str__(self) : 
         return self.title             
+
+class TeaTrace(models.Model):
+    batch_code = models.CharField(max_length=100, unique=True, help_text="Batch code or Barcode for the tea pack")
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    def __str__(self):
+        return f"Trace Code: {self.batch_code}"
+
+class Kindness_Card(models.Model):
+    theme = models.TextField()
+    title = models.TextField()
+    description = models.TextField()
+    image = models.ImageField(upload_to='kindness_images/')
+    link_text = models.CharField(max_length=200)
+    link = models.URLField(max_length=200)
+
+    def __str__(self) : 
+        return self.title             
+

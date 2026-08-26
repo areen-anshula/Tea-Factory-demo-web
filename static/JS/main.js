@@ -32,7 +32,19 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }, observerOptions);
 
-    document.querySelectorAll('.range-card-animate').forEach(el => {
+    document.querySelectorAll('.range-card-animate, .reception-animate-left, .reception-animate-right').forEach(el => {
         observer.observe(el);
     });
+
+    // Hide scroll indicator once scrolled
+    const scrollIndicator = document.querySelector('.scroll-indicator');
+    if (scrollIndicator) {
+        window.addEventListener("scroll", function hideIndicator() {
+            if (window.scrollY > 10) {
+                scrollIndicator.classList.add('hidden');
+                window.removeEventListener("scroll", hideIndicator); // Removes itself to only run once
+            }
+        });
+    }
 });
+
